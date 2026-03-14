@@ -45,7 +45,7 @@ using DSMOOFramework.Commands;
     )]
 public class ExampleCommand : Command
 {
-    public override CommandResult Execute(string command, string[] args)
+    public override CommandResult Execute(string command, string[] args, ICommandSender sender)
     {
         return "My Awesome Example Command";
     }
@@ -107,7 +107,7 @@ using DSMOOFramework.Logger;
     )]
 public class ExampleCommand(ILogger logger) : Command
 {
-    public override CommandResult Execute(string command, string[] args)
+    public override CommandResult Execute(string command, string[] args, ICommandSender sender)
     {
         if (args.Length == 0)
             return new CommandResult
@@ -157,7 +157,7 @@ using DSMOOFramework.Logger;
     )]
 public class ExampleCommand(ILogger logger) : Command
 {
-    public override CommandResult PreExecute(string command, string[] args)
+    public override CommandResult PreExecute(string command, string[] args, ICommandSender sender)
     {
         if (args.Length == 0)
             return new CommandResult
@@ -166,11 +166,11 @@ public class ExampleCommand(ILogger logger) : Command
                 ResultType = ResultType.MissingParameter
             };
 
-        // Returns a default success result
+        // Returns a default success result and checks for permissions
         return base.PreExecute(command, args);
     }
 
-    public override CommandResult Execute(string command, string[] args)
+    public override CommandResult Execute(string command, string[] args, ICommandSender sender)
     {
         var message = args[0];
         logger.Info(message);
